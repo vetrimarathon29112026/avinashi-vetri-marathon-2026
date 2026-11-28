@@ -277,175 +277,54 @@
                 </div>
             </div>
         </div>
-
-        <!-- ================= 3. REGISTRATION PAGE ================= -->
-        <div x-show="activeTab === 'register'" x-cloak x-transition.opacity class="py-12 px-4 max-w-3xl mx-auto">
+                            
             
-            <!-- Registration Form Card -->
-            <div x-show="!registrationSuccess" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-                <div class="border-b border-slate-800 pb-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-yellow-400">Online Registration</span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Participant Details</h2>
-                    </div>
-                    <div class="bg-red-600/20 border border-red-500/40 px-4 py-2 rounded-xl text-right">
-                        <span class="text-xs text-red-300 block">Entry Fee (All Categories)</span>
-                        <span class="text-xl font-black text-white">₹200</span>
-                    </div>
-                </div>
+<!-- ================= 3. REGISTRATION CLOSED PAGE ================= -->
+<div x-show="activeTab === 'register'" x-cloak
+     x-transition.opacity
+     class="min-h-[75vh] flex items-center justify-center px-4 py-16">
 
-                <form @submit.prevent="initiatePayment" class="space-y-5">
-                    
-                    <!-- Full Name -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-300 mb-1.5">Full Name <span class="text-red-500">*</span></label>
-                        <input type="text" x-model="form.name" required placeholder="Enter participant's full name"
-                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                    </div>
+    <div class="bg-slate-900 border-2 border-red-500 rounded-3xl
+                p-8 sm:p-16 text-center shadow-2xl
+                max-w-2xl w-full">
 
-                    <!-- Date of Birth & Gender -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                         <label class="block text-sm font-semibold text-slate-300 mb-1.5">Date of Birth <span class="text-red-500">*</span></label>
-                            <input type="date" x-model="form.dob" @change="calculateAgeAndCategory()" required max="2023-11-29"
-                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">Gender <span class="text-red-500">*</span></label>
-                            <select x-model="form.gender" @change="calculateAgeAndCategory()" required
-                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                                <option value="">Select Gender</option>
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- Auto-Calculated Age & Race Category Box -->
-                    <div class="bg-slate-950/90 border border-yellow-500/40 rounded-2xl p-4 sm:p-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <div>
-                                <span class="text-xs font-semibold text-slate-400 block">Age as of 29 Nov 2026:</span>
-                                <span class="text-base font-bold text-white" x-text="calculatedAge !== null ? calculatedAge + ' Years' : 'Select Date of Birth'"></span>
-                            </div>
-                            <div class="sm:text-right">
-                                <span class="text-xs font-semibold text-yellow-400 block">Auto-Assigned Race Category:</span>
-                                <span class="text-lg font-black text-emerald-400" x-text="form.category || 'Waiting for DOB & Gender...'"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Mobile Number & Email -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">WhatsApp / Mobile Number <span class="text-red-500">*</span></label>
-                            <input type="tel" x-model="form.phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
-                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-semibold text-slate-300 mb-1.5">Email Address (For Receipt) <span class="text-red-500">*</span></label>
-                            <input type="email" x-model="form.email" required placeholder="example@gmail.com"
-                                class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                        </div>
-                    </div>
-
-                    <!-- T-Shirt Size -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-300 mb-1.5">T-Shirt Size <span class="text-red-500">*</span></label>
-                        <select x-model="form.tshirt" required
-                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400">
-                            <option value="">Select T-Shirt Size</option>
-                            <optgroup label="Kids Sizes (Inches)">
-                                <option value="24">Size 24 (Kids)</option>
-                                <option value="26">Size 26 (Kids)</option>
-                                <option value="28">Size 28 (Kids)</option>
-                                <option value="30">Size 30 (Kids)</option>
-                                <option value="32">Size 32 (Kids)</option>
-                                <option value="34">Size 34 (Kids)</option>
-                            </optgroup>
-                            <optgroup label="Adult Sizes">
-                                <option value="S">S (Small)</option>
-                                <option value="M">M (Medium)</option>
-                                <option value="L">L (Large)</option>
-                                <option value="XL">XL (Extra Large)</option>
-                                <option value="XXL">XXL (Double XL)</option>
-                                <option value="XXXL">XXXL (Triple XL)</option>
-                            </optgroup>
-                        </select>
-                    </div>
-
-                    <!-- Address -->
-                    <div>
-                        <label class="block text-sm font-semibold text-slate-300 mb-1.5">Full Address / City <span class="text-red-500">*</span></label>
-                        <textarea x-model="form.address" required rows="2" placeholder="Enter your address / town / district"
-                            class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-yellow-400"></textarea>
-                    </div>
-
-                    <!-- Submit & Pay Button -->
-                    <div class="pt-3">
-                        <button type="submit" :disabled="isProcessing"
-                            class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 disabled:opacity-50 text-white font-extrabold py-4 rounded-xl shadow-xl transition text-lg uppercase tracking-wider flex items-center justify-center space-x-2">
-                            <span x-show="!isProcessing"><i class="fa-solid fa-lock mr-2"></i> Pay ₹200 & Complete Registration</span>
-                            <span x-show="isProcessing"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Processing Registration...</span>
-                        </button>
-                        <p class="text-center text-xs text-slate-400 mt-3">
-                            <i class="fa-solid fa-shield-halved text-emerald-400 mr-1"></i> Secured by Razorpay. Automatic confirmation email & receipt will be sent after payment.
-                        </p>
-                    </div>
-                </form>
-            </div>
-
-            <!-- ================= REGISTRATION SUCCESS SCREEN ================= -->
-            <div x-show="registrationSuccess" x-cloak class="bg-slate-900 border border-emerald-500/40 rounded-3xl p-8 sm:p-12 text-center shadow-2xl space-y-6">
-                <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-4xl">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-                
-                <div>
-                    <h2 class="text-2xl sm:text-4xl font-black text-white">Registration Successful!</h2>
-                    <p class="text-slate-300 mt-2 text-sm sm:text-base">
-                        Thank you, <strong class="text-yellow-400" x-text="form.name"></strong>! Your payment of <strong>₹200</strong> is confirmed.
-                    </p>
-                </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 max-w-md mx-auto text-left space-y-3 text-sm">
-                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                        <span class="text-slate-400">Registration ID:</span>
-                        <span class="font-black text-yellow-400 text-base" x-text="regId"></span>
-                    </div>
-                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                        <span class="text-slate-400">Payment ID:</span>
-                        <span class="font-mono text-emerald-400" x-text="paymentId"></span>
-                    </div>
-                    <div class="flex justify-between border-b border-slate-800 pb-2">
-                        <span class="text-slate-400">Race Category:</span>
-                        <span class="font-bold text-white" x-text="form.category"></span>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-slate-400">T-Shirt Size:</span>
-                        <span class="font-bold text-white" x-text="form.tshirt"></span>
-                    </div>
-                </div>
-
-                <p class="text-xs text-slate-400">
-                    An official confirmation email and payment receipt have been sent to <strong class="text-white" x-text="form.email"></strong>.
-                </p>
-
-                <div class="flex flex-col sm:flex-row justify-center gap-4 pt-2">
-                    <button @click="window.print()" class="bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-bold px-6 py-3 rounded-xl transition">
-                        <i class="fa-solid fa-print mr-2"></i> Print / Save Receipt
-                    </button>
-                    <button @click="resetForm()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-3 rounded-xl transition">
-                        Register Another Participant
-                    </button>
-                </div>
-            </div>
+        <div class="w-24 h-24 mx-auto rounded-full
+                    bg-red-500/10 border-2 border-red-500
+                    flex items-center justify-center
+                    text-5xl text-red-500 mb-8">
+            <i class="fa-solid fa-lock"></i>
         </div>
 
-    </main>
+        <h1 class="text-4xl sm:text-6xl font-black
+                   text-red-500 mb-6">
+            REGISTRATION<br> CLOSED
+        </h1>
+
+        <div class="w-24 h-1.5 bg-yellow-400
+                    mx-auto rounded-full mb-6"></div>
+
+        <p class="text-white text-lg sm:text-2xl
+                  font-bold mb-4">
+            Avinashi Vetri Marathon 2026
+        </p>
+
+        <p class="text-slate-300 text-sm sm:text-base
+                  leading-relaxed mb-8">
+            Online registration is now officially closed.
+            Thank you for your overwhelming support!
+        </p>
+
+        <button @click="switchTab('home')"
+                class="bg-yellow-400 hover:bg-yellow-500
+                       text-slate-950 font-bold px-8 py-3
+                       rounded-xl transition">
+            <i class="fa-solid fa-house mr-2"></i>
+            Back to Home
+        </button>
+
+    </div>
+</div>
+        
 
     <!-- ================= FOOTER & CONTACT DETAILS ================= -->
     <footer class="bg-slate-950 border-t border-slate-800/80 py-12 px-4 text-slate-300">
